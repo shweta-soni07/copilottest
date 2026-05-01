@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
@@ -31,6 +32,7 @@ import { LeaveRequestService } from '../leave-request';
     MatDatepickerModule,
     MatNativeDateModule,
     MatCardModule,
+    MatIconModule,
   ],
   templateUrl: './apply-leave.html',
   styleUrl: './apply-leave.scss',
