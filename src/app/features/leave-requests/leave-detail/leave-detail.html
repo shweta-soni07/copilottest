@@ -1,0 +1,87 @@
+@if (notFound()) {
+  <div class="not-found">
+    <mat-icon>error_outline</mat-icon>
+    <p>Leave request not found.</p>
+    <a mat-raised-button routerLink="/leave-requests/my-leaves">Back to My Leaves</a>
+  </div>
+} @else if (request(); as req) {
+  <div class="page-header">
+    <h1>Leave Request Details</h1>
+    <a mat-button routerLink="/leave-requests/my-leaves"> <mat-icon>arrow_back</mat-icon> Back </a>
+  </div>
+
+  <mat-card style="max-width: 720px">
+    <mat-card-content>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Employee</span>
+          <span class="value">{{ employeeName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Leave Type</span>
+          <span class="value">{{ leaveTypeName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">From Date</span>
+          <span class="value">{{ req.fromDate }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">To Date</span>
+          <span class="value">{{ req.toDate }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Working Days</span>
+          <span class="value">{{ req.workingDays }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Status</span>
+          <span class="value">
+            <span [class]="'status-chip ' + req.status">{{ req.status | titlecase }}</span>
+          </span>
+        </div>
+        <div class="detail-item full-span">
+          <span class="label">Reason</span>
+          <span class="value">{{ req.reason }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Submitted On</span>
+          <span class="value">{{ req.createdAt | date: 'mediumDate' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Last Updated</span>
+          <span class="value">{{ req.updatedAt | date: 'mediumDate' }}</span>
+        </div>
+      </div>
+
+      @if (canCancel()) {
+        <div style="margin-top: 24px">
+          <button mat-raised-button color="warn" (click)="cancel()">
+            <mat-icon>cancel</mat-icon> Cancel Leave Request
+          </button>
+        </div>
+      }
+
+      <mat-divider style="margin: 24px 0"></mat-divider>
+
+      <h3>Approval History</h3>
+      @if (approvals().length === 0) {
+        <p class="no-approvals">No approval actions yet.</p>
+      } @else {
+        <div class="approval-history">
+          @for (approval of approvals(); track approval.id) {
+            <div class="approval-item">
+              <span [class]="'status-chip ' + approval.action">{{
+                approval.action | titlecase
+              }}</span>
+              <span class="approver">by {{ getApproverName(approval.approverEmployeeId) }}</span>
+              <span class="date">on {{ approval.actionDate | date: 'mediumDate' }}</span>
+              @if (approval.comments) {
+                <span class="comments">"{{ approval.comments }}"</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}

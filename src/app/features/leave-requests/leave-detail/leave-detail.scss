@@ -1,0 +1,78 @@
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &.full-span {
+    grid-column: 1 / -1;
+  }
+
+  .label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .value {
+    font-size: 15px;
+  }
+}
+
+.approval-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.approval-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  flex-wrap: wrap;
+
+  .approver,
+  .date {
+    font-size: 14px;
+    color: #555;
+  }
+
+  .comments {
+    font-size: 13px;
+    color: #777;
+    font-style: italic;
+    flex-basis: 100%;
+    margin-top: 4px;
+    padding-left: 4px;
+  }
+}
+
+.no-approvals {
+  color: #888;
+  font-size: 14px;
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px;
+  color: #888;
+
+  mat-icon {
+    font-size: 56px;
+    height: 56px;
+    width: 56px;
+    margin-bottom: 16px;
+  }
+}

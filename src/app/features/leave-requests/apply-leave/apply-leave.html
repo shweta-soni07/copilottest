@@ -1,0 +1,111 @@
+<div class="page-header">
+  <h1>Apply for Leave</h1>
+</div>
+
+<mat-card style="max-width: 640px">
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      @if (auth.isHrAdmin()) {
+        <mat-form-field class="full-width">
+          <mat-label>On Behalf Of</mat-label>
+          <mat-select formControlName="employeeId">
+            <mat-option value="">— My own request —</mat-option>
+            @for (emp of employees(); track emp.id) {
+              <mat-option [value]="emp.id">{{ emp.firstName }} {{ emp.lastName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      <mat-form-field class="full-width">
+        <mat-label>Leave Type</mat-label>
+        <mat-select formControlName="leaveTypeId">
+          @for (lt of leaveTypes(); track lt.id) {
+            <mat-option [value]="lt.id">{{ lt.name }}</mat-option>
+          }
+        </mat-select>
+        @if (form.get('leaveTypeId')?.invalid && form.get('leaveTypeId')?.touched) {
+          <mat-error>Please select a leave type</mat-error>
+        }
+      </mat-form-field>
+
+      @if (form.get('leaveTypeId')?.value) {
+        @if (noBalanceRecord()) {
+          <div class="balance-info error">
+            <mat-icon>warning</mat-icon>
+            <span>No balance record found for this leave type.</span>
+          </div>
+        } @else if (balanceSummary(); as summary) {
+          <div class="balance-info">
+            <span
+              >Allocated: <strong>{{ summary.totalAllocated }}</strong></span
+            >
+            <span
+              >Carry Forward: <strong>{{ summary.carryForward }}</strong></span
+            >
+            <span
+              >Used: <strong>{{ summary.used }}</strong></span
+            >
+            <span
+              >Remaining:
+              <strong [class.low]="summary.remaining <= 0">{{ summary.remaining }}</strong></span
+            >
+          </div>
+        }
+      }
+
+      <div class="date-row">
+        <mat-form-field class="full-width">
+          <mat-label>From Date</mat-label>
+          <input matInput [matDatepicker]="fromPicker" formControlName="fromDate" [min]="today" />
+          <mat-datepicker-toggle matIconSuffix [for]="fromPicker" />
+          <mat-datepicker #fromPicker />
+          @if (form.get('fromDate')?.invalid && form.get('fromDate')?.touched) {
+            <mat-error>From date is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>To Date</mat-label>
+          <input
+            matInput
+            [matDatepicker]="toPicker"
+            formControlName="toDate"
+            [min]="form.get('fromDate')?.value || today"
+          />
+          <mat-datepicker-toggle matIconSuffix [for]="toPicker" />
+          <mat-datepicker #toPicker />
+          @if (form.get('toDate')?.invalid && form.get('toDate')?.touched) {
+            <mat-error>To date is required</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      @if (workingDays() > 0) {
+        <div class="working-days-info">
+          Working days: <strong>{{ workingDays() }}</strong>
+        </div>
+      }
+
+      <mat-form-field class="full-width">
+        <mat-label>Reason</mat-label>
+        <textarea
+          matInput
+          formControlName="reason"
+          rows="3"
+          placeholder="Brief reason for leave..."
+        ></textarea>
+        @if (form.get('reason')?.invalid && form.get('reason')?.touched) {
+          <mat-error>Reason is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div style="display: flex; gap: 12px; margin-top: 8px">
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          Submit Request
+        </button>
+        <a mat-button routerLink="/leave-requests/my-leaves">Cancel</a>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

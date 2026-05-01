@@ -1,0 +1,44 @@
+.balance-info {
+  display: flex;
+  gap: 16px;
+  padding: 10px 14px;
+  background: #e8f5e9;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+
+  mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+    color: #c62828;
+  }
+
+  &.error {
+    background: #fce4ec;
+    color: #c62828;
+  }
+
+  strong.low {
+    color: #c62828;
+  }
+}
+
+.date-row {
+  display: flex;
+  gap: 16px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.working-days-info {
+  padding: 8px 14px;
+  background: #e3f2fd;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}

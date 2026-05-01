@@ -1,0 +1,103 @@
+<div class="page-header">
+  <h1>My Leave Requests</h1>
+  <a mat-raised-button color="primary" routerLink="/leave-requests/apply">
+    <mat-icon>add</mat-icon> Apply for Leave
+  </a>
+</div>
+
+<mat-card class="filter-card">
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Year</mat-label>
+      <mat-select [value]="yearFilter()" (selectionChange)="setFilter('year', $event.value)">
+        @for (year of years; track year) {
+          <mat-option [value]="year">{{ year }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select [value]="statusFilter()" (selectionChange)="setFilter('status', $event.value)">
+        <mat-option value="">All Statuses</mat-option>
+        <mat-option value="pending">Pending</mat-option>
+        <mat-option value="approved">Approved</mat-option>
+        <mat-option value="rejected">Rejected</mat-option>
+        <mat-option value="cancelled">Cancelled</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Leave Type</mat-label>
+      <mat-select
+        [value]="leaveTypeFilter()"
+        (selectionChange)="setFilter('leaveTypeId', $event.value)"
+      >
+        <mat-option value="">All Types</mat-option>
+        @for (lt of leaveTypes; track lt.id) {
+          <mat-option [value]="lt.id">{{ lt.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-card>
+
+<mat-card>
+  @if (leaves().length === 0) {
+    <div class="empty-state">
+      <mat-icon>event_busy</mat-icon>
+      <p>No leave requests found for the selected filters.</p>
+    </div>
+  } @else {
+    <table mat-table [dataSource]="leaves()">
+      <ng-container matColumnDef="leaveType">
+        <th mat-header-cell *matHeaderCellDef>Leave Type</th>
+        <td mat-cell *matCellDef="let req">{{ getLeaveTypeName(req.leaveTypeId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fromDate">
+        <th mat-header-cell *matHeaderCellDef>From</th>
+        <td mat-cell *matCellDef="let req">{{ req.fromDate }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="toDate">
+        <th mat-header-cell *matHeaderCellDef>To</th>
+        <td mat-cell *matCellDef="let req">{{ req.toDate }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="workingDays">
+        <th mat-header-cell *matHeaderCellDef>Days</th>
+        <td mat-cell *matCellDef="let req">{{ req.workingDays }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let req">
+          <span [class]="'status-chip ' + req.status">{{ req.status | titlecase }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="reason">
+        <th mat-header-cell *matHeaderCellDef>Reason</th>
+        <td mat-cell *matCellDef="let req" class="reason-cell">{{ req.reason }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let req">
+          <a mat-icon-button [routerLink]="['/leave-requests', req.id]" title="View Details">
+            <mat-icon>visibility</mat-icon>
+          </a>
+          @if (canCancel(req)) {
+            <button mat-icon-button color="warn" (click)="cancel(req.id)" title="Cancel Request">
+              <mat-icon>cancel</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  }
+</mat-card>
